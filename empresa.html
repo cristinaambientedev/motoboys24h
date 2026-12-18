@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Motoboys24h">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Motoboys24h - Empresa</title>
+  <link rel="stylesheet" href="empresa.css">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <strong>🏍️ Motoboys24h</strong>
+      <small id="ola">Carregando...</small>
+    </div>
+    <button id="btn-sair" class="btn-sec" type="button">Sair</button>
+  </header>
+
+  <main>
+    <!-- COBRANÇA -->
+    <section class="card" id="card-cobranca">
+      <small class="mut" id="cobranca-titulo">Saldo</small>
+      <div class="grande" id="cobranca-valor">--</div>
+      <small class="mut" id="cobranca-info"></small>
+    </section>
+
+    <!-- NOVA CORRIDA -->
+    <section class="card">
+      <h2>Nova corrida</h2>
+      <form id="form-corrida">
+        <label for="coleta">Endereço de coleta</label>
+        <input id="coleta" type="text" autocomplete="street-address" required>
+        <button id="btn-gps" class="btn-sec peq" type="button">📍 Usar minha localização como coleta</button>
+
+        <label for="entrega">Endereço de entrega</label>
+        <input id="entrega" type="text" required>
+
+        <div class="linha">
+          <div>
+            <label for="valor">Valor do motoboy (R$)</label>
+            <input id="valor" type="text" inputmode="decimal" placeholder="8,00" required>
+          </div>
+          <div>
+            <label for="pagamento">Pagar motoboy via</label>
+            <select id="pagamento">
+              <option value="pix">Pix</option>
+              <option value="dinheiro">Dinheiro</option>
+              <option value="cartao">Cartão</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="resumo" id="resumo"></p>
+        <button class="btn" type="submit">Chamar motoboy</button>
+      </form>
+    </section>
+
+    <!-- MOTOBOYS ONLINE -->
+    <section class="card">
+      <h2>Motoboys online <span class="badge" id="qtd-online">0</span></h2>
+      <ul id="lista-motoboys" class="lista"></ul>
+    </section>
+
+    <!-- MINHAS CORRIDAS -->
+    <section>
+      <h2 class="titulo-sec">Minhas corridas</h2>
+      <ul id="lista-corridas" class="lista"></ul>
+    </section>
+
+    <p id="msg" role="alert"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="supabase.js"></script>
+  <script src="empresa.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>
