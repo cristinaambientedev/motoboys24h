@@ -5,13 +5,13 @@
 // Nunca guarda chamadas ao Supabase (outro domínio / não-GET).
 // Ao publicar uma atualização grande, mude VERSAO (ex.: 'v2').
 // =====================================================
-const VERSAO = 'v1';
+const VERSAO = 'v2';
 const CACHE = 'motoboys24h-' + VERSAO;
 
 const ARQUIVOS = [
-  'index.html', 'empresa.html', 'motoboy.html',
-  'style.css', 'empresa.css', 'motoboy.css',
-  'supabase.js', 'auth.js', 'empresa.js', 'motoboy.js', 'pwa.js',
+  'index.html', 'empresa.html', 'motoboy.html', 'admin.html',
+  'style.css', 'empresa.css', 'motoboy.css', 'admin.css',
+  'supabase.js', 'auth.js', 'empresa.js', 'motoboy.js', 'admin.js', 'pwa.js',
   'manifest.json', 'icon-192.png', 'icon-512.png'
 ];
 
