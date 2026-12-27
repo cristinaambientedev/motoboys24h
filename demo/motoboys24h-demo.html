@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motoboys24h – Demo interativa</title>
+<meta name="claude:search" content="Demonstração interativa de um aplicativo de delivery que conecta empresas e motoboys. Alterne entre os painéis Empresa, Motoboy e Admin para criar corridas, aceitar, concluir e ver a cobrança da taxa. Dados fictícios, tema claro e escuro. Também chamado de simulador de corridas de moto.">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--txt:#14161a;--mut:#5f6b7a;--bd:#e2e5ea;--acc:#e8640c;--ok:#128a52;--err:#d13b3b;--bg2:#eceef2;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#1a1d24;--txt:#f2f4f8;--mut:#9aa3b2;--bd:#2a2f3a;--acc:#ff7a1a;--ok:#3ecf8e;--err:#ff6b6b;--bg2:#12141a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#1a1d24;--txt:#f2f4f8;--mut:#9aa3b2;--bd:#2a2f3a;--acc:#ff7a1a;--ok:#3ecf8e;--err:#ff6b6b;--bg2:#12141a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 14px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.brand b{font-size:1.05rem}
+.seg{display:flex;gap:4px;background:var(--bg2);padding:3px;border-radius:11px}
+.seg button{flex:1;padding:9px 6px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-weight:700;font-size:.9rem}
+.seg button.on{background:var(--acc);color:#fff}
+.who{display:flex;gap:8px;margin-top:8px}
+select,input{width:100%;padding:11px;font-size:1rem;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--txt)}
+main{max-width:520px;margin:0 auto;padding:12px 14px 28px}
+.dica{font-size:.82rem;color:var(--mut);background:var(--card);border:1px dashed var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:16px 0 8px}
+.mut{color:var(--mut)}
+.big{font-size:1.7rem;font-weight:800;margin:2px 0}
+.neg{color:var(--err)}
+label{display:block;margin:10px 0 5px;font-size:.82rem;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bt{padding:10px 13px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--txt);font-size:.85rem;font-weight:600}
+.bt.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.bt.ok{color:var(--ok);border-color:var(--ok)}
+.bt.no{color:var(--err);border-color:var(--err)}
+.bt.w{width:100%;margin-top:12px;padding:14px;font-size:1rem}
+.on-btn{width:100%;padding:16px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:1.05rem;font-weight:800}
+.on-btn.on{background:var(--ok)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+li p{margin:4px 0;word-break:break-word;font-size:.9rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.b{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:700;background:var(--bg2);color:var(--mut)}
+.s-buscando{background:#fdebc0;color:#7a5200}.s-aceita,.s-em_rota{background:#d3e8fb;color:#0b4a82}
+.s-concluida{background:#cdf0de;color:#0d6a3e}.s-cancelada{background:#f8d6d6;color:#a02727}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s-buscando{background:#5a4310;color:#ffd36b}:root:not([data-theme="light"]) .s-aceita,:root:not([data-theme="light"]) .s-em_rota{background:#123a5a;color:#7cc4ff}:root:not([data-theme="light"]) .s-concluida{background:#124a30;color:#3ecf8e}:root:not([data-theme="light"]) .s-cancelada{background:#4a1d1d;color:#ff6b6b}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .card{margin:0;padding:12px}.grid .big{font-size:1.2rem}
+.vazio{text-align:center;color:var(--mut);font-size:.88rem;padding:8px}
+#msg{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;max-width:492px;margin:auto;padding:12px 14px;border-radius:12px;background:var(--txt);color:var(--bg);font-weight:600;font-size:.9rem;display:none}
+#msg.err{background:var(--err);color:#fff}
+.log{font-size:.8rem;color:var(--mut)}.log p{margin:3px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>🏍️ Motoboys24h <span class="mut" style="font-weight:500">demo</span></b><button class="bt" data-a="reset" type="button">Reiniciar</button></div>
+  <div class="seg" id="seg"></div>
+  <div class="who" id="who"></div>
+</header>
+<main>
+  <p class="dica">Simulação com dados fictícios, nada é salvo. Teste: 1) como Empresa, chame um motoboy. 2) Troque para Motoboy, aceite, inicie a rota e conclua. 3) Volte à Empresa ou ao Admin e veja a taxa de R$ 1,50 cobrada.</p>
+  <div id="v"></div>
+  <h2>Registro de eventos</h2>
+  <div class="log card" id="lg"></div>
+</main>
+<div id="msg" role="alert"></div>
+<script>
+const TAXA=1.5;
+const ST={buscando:'Buscando',aceita:'Aceita',em_rota:'Em rota',concluida:'Concluída',cancelada:'Cancelada'};
+const PG={pix:'Pix',dinheiro:'Dinheiro',cartao:'Cartão'};
+const $=s=>document.querySelector(s);
+const brl=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R2=n=>Math.round(n*100)/100;
+const init=()=>({seq:1,log:[],corridas:[],perfis:[
+ {id:'e1',tipo:'empresa',nome:'Pizzaria Bella',modelo:'prepago',saldo:20,fatura:0,limite:200,ativo:true},
+ {id:'e2',tipo:'empresa',nome:'Farmácia Central',modelo:'faturado',saldo:0,fatura:150,limite:200,ativo:true},
+ {id:'m1',tipo:'motoboy',nome:'João Silva',online:true,ativo:true},
+ {id:'m2',tipo:'motoboy',nome:'Carlos Souza',online:false,ativo:true},
+ {id:'m3',tipo:'motoboy',nome:'Ana Lima',online:false,ativo:false}]});
+let S=init(),role='empresa',who={empresa:'e1',motoboy:'m1'};
+let form={coleta:'Rua das Flores, 120',entrega:'Av. Brasil, 450',valor:'8,00',pag:'pix'};
+let tm=null;
+const P=id=>S.perfis.find(p=>p.id===id);
+const log=t=>{S.log.unshift(new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · '+t);S.log=S.log.slice(0,7)};
+function say(t,err){const m=$('#msg');m.textContent=t;m.className=err?'err':'';m.style.display='block';clearTimeout(tm);tm=setTimeout(()=>m.style.display='none',3500)}
+const btn=(a,id,t,c='')=>`<button class="bt ${c}" data-a="${a}" data-id="${id}" type="button">${t}</button>`;
+const cc=(c,b='')=>{const e=P(c.empresa),m=c.motoboy&&P(c.motoboy);return `<li><div class="row"><span class="b s-${c.status}">${ST[c.status]}</span><b>${brl(c.total)}</b></div><p>📍 ${esc(c.coleta)}</p><p>🏁 ${esc(c.entrega)}</p><p class="mut">${c.id} · ${esc(e.nome)}${m?' → '+esc(m.nome):''} · motoboy ${brl(c.valor)} (${PG[c.pag]}) · taxa ${brl(c.taxa)}${c.cobrada?' · cobrada':''}</p>${b?`<div class="acts">${b}</div>`:''}</li>`};
+const lista=(arr,vazio)=>arr.length?`<ul>${arr.join('')}</ul>`:`<p class="vazio">${vazio}</p>`;
+const ATIVAS=['buscando','aceita','em_rota'];
+
+function act(a,id){
+ const [i,x]=String(id||'').split('|');
+ if(a==='role'){role=i;return render()}
+ if(a==='reset'){S=init();say('Demo reiniciada.');return render()}
+ if(a==='nova'){
+  const e=P(who.empresa),v=parseFloat(form.valor.replace(/\./g,'').replace(',','.'));
+  if(!form.coleta.trim()||!form.entrega.trim())return say('Preencha coleta e entrega.',1);
+  if(!isFinite(v)||v<0)return say('Informe um valor válido para o motoboy.',1);
+  if(e.modelo==='prepago'&&e.saldo<TAXA)return say('Saldo pré-pago insuficiente para criar a corrida.',1);
+  if(e.modelo==='faturado'&&e.fatura+TAXA>e.limite)return say('Limite da fatura excedido.',1);
+  S.corridas.unshift({id:'#'+S.seq++,empresa:e.id,motoboy:null,coleta:form.coleta.trim(),entrega:form.entrega.trim(),valor:v,taxa:TAXA,total:R2(v+TAXA),pag:form.pag,status:'buscando',cobrada:false});
+  log(`${e.nome} criou a corrida #${S.seq-1}`);say('Corrida criada! Procurando motoboy...');
+ }
+ const c=S.corridas.find(k=>k.id===i);
+ if(a==='cancelar'&&c){
+  const ok=role==='admin'?ATIVAS.includes(c.status):['buscando','aceita'].includes(c.status);
+  if(!ok)return say('Essa corrida não pode mais ser cancelada.',1);
+  c.status='cancelada';log(`Corrida ${c.id} cancelada`);say('Corrida cancelada.');
+ }
+ if(a==='online'){const m=P(who.motoboy);m.online=!m.online;log(`${m.nome} ficou ${m.online?'online':'offline'}`)}
+ if(a==='aceitar'&&c){
+  if(c.status!=='buscando')return say('Essa corrida não está mais disponível.',1);
+  c.status='aceita';c.motoboy=who.motoboy;log(`${P(c.motoboy).nome} aceitou a corrida ${c.id}`);say('Corrida aceita! Siga para a coleta.');
+ }
+ if(a==='rota'&&c&&c.status==='aceita'){c.status='em_rota';log(`Corrida ${c.id} em rota`)}
+ if(a==='concluir'&&c&&c.status==='em_rota'){
+  c.status='concluida';const e=P(c.empresa);
+  if(!c.cobrada){c.cobrada=true;
+   if(e.modelo==='faturado'){e.fatura=R2(e.fatura+c.taxa);log(`Concluída ${c.id}: taxa ${brl(c.taxa)} somada à fatura de ${e.nome}`)}
+   else{e.saldo=R2(e.saldo-c.taxa);log(`Concluída ${c.id}: taxa ${brl(c.taxa)} descontada do saldo de ${e.nome}`)}}
+  say('Entrega concluída! 🎉');
+ }
+ if(a==='saldo'){const e=P(i);e.saldo=R2(e.saldo+Number(x));log(`Admin adicionou ${brl(x)} ao saldo de ${e.nome}`);say('Saldo atualizado.')}
+ if(a==='zerar'){const e=P(i);log(`Admin zerou a fatura de ${e.nome} (${brl(e.fatura)})`);e.fatura=0;say('Fatura zerada.')}
+ if(a==='modelo'){const e=P(i);e.modelo=e.modelo==='faturado'?'prepago':'faturado';log(`${e.nome} agora é ${e.modelo}`)}
+ if(a==='ativo'){const p=P(i);p.ativo=!p.ativo;if(!p.ativo)p.online=false;log(`Admin ${p.ativo?'aprovou/ativou':'desativou'} ${p.nome}`);say(p.ativo?'Ativado.':'Desativado.')}
+ render();
+}
+
+function vEmpresa(){
+ const e=P(who.empresa),fat=e.modelo==='faturado';
+ const mot=S.perfis.filter(p=>p.tipo==='motoboy'&&p.online&&p.ativo);
+ const mine=S.corridas.filter(c=>c.empresa===e.id);
+ return `<div class="card"><small class="mut">${fat?'Fatura atual (pós-pago)':'Saldo pré-pago'}</small>
+ <div class="big ${!fat&&e.saldo<TAXA?'neg':''}">${brl(fat?e.fatura:e.saldo)}</div>
+ <small class="mut">${fat?'Limite: '+brl(e.limite):'Cada corrida concluída desconta a taxa do app.'}</small></div>
+ <div class="card"><h2 style="margin-top:0">Nova corrida</h2>
+ <label for="f-coleta">Endereço de coleta</label><input id="f-coleta" value="${esc(form.coleta)}">
+ <label for="f-entrega">Endereço de entrega</label><input id="f-entrega" value="${esc(form.entrega)}">
+ <div class="two"><div><label for="f-valor">Valor do motoboy (R$)</label><input id="f-valor" inputmode="decimal" value="${esc(form.valor)}"></div>
+ <div><label for="f-pag">Pagar motoboy via</label><select id="f-pag">${Object.entries(PG).map(([k,t])=>`<option value="${k}"${form.pag===k?' selected':''}>${t}</option>`).join('')}</select></div></div>
+ <p class="mut" style="font-size:.82rem">Taxa do app: ${brl(TAXA)} (fixa, definida pelo banco)</p>
+ <button class="bt p w" data-a="nova" type="button">Chamar motoboy</button></div>
+ <h2>Motoboys online <span class="b">${mot.length}</span></h2>${lista(mot.map(m=>`<li><b>🏍️ ${esc(m.nome)}</b></li>`),'Nenhum motoboy online agora.')}
+ <h2>Minhas corridas</h2>${lista(mine.map(c=>cc(c,['buscando','aceita'].includes(c.status)?btn('cancelar',c.id,'Cancelar corrida','no'):'')),'Você ainda não criou corridas.')}`;
+}
+
+function vMotoboy(){
+ const m=P(who.motoboy);
+ if(!m.ativo)return `<div class="card"><b>Conta aguardando aprovação</b><p class="mut">Troque para o painel Admin e aprove ${esc(m.nome)}.</p></div>`;
+ const disp=m.online?S.corridas.filter(c=>c.status==='buscando'):[];
+ const at=S.corridas.filter(c=>c.motoboy===m.id&&['aceita','em_rota'].includes(c.status));
+ const done=S.corridas.filter(c=>c.motoboy===m.id&&c.status==='concluida');
+ return `<div class="card"><button class="on-btn ${m.online?'on':''}" data-a="online" type="button">${m.online?'🟢 Você está ONLINE (toque para sair)':'Ficar online'}</button></div>
+ <div class="card"><small class="mut">Ganhos (nesta demo)</small><div class="big">${brl(done.reduce((s,c)=>s+c.valor,0))}</div><small class="mut">${done.length} entrega(s) concluída(s)</small></div>
+ <h2>Em andamento</h2>${lista(at.map(c=>cc(c,c.status==='aceita'?btn('rota',c.id,'Iniciar rota 🚀','p'):btn('concluir',c.id,'Concluir entrega ✅','ok'))),'Nenhuma corrida em andamento.')}
+ <h2>Corridas disponíveis <span class="b">${disp.length}</span></h2>${m.online?lista(disp.map(c=>cc(c,btn('aceitar',c.id,'Aceitar corrida','p'))),'Nenhuma corrida disponível agora.'):'<p class="vazio">Fique online para ver corridas.</p>'}`;
+}
+
+function vAdmin(){
+ const emp=S.perfis.filter(p=>p.tipo==='empresa'),mot=S.perfis.filter(p=>p.tipo==='motoboy');
+ const cn=S.corridas.filter(c=>c.status==='concluida');
+ const it=[['Corridas',S.corridas.length],['Em andamento',S.corridas.filter(c=>ATIVAS.includes(c.status)).length],['Taxas cobradas',brl(cn.reduce((s,c)=>s+c.taxa,0))],
+  ['Fatura a receber',brl(emp.filter(e=>e.modelo==='faturado').reduce((s,e)=>s+e.fatura,0))],['Saldo pré-pago',brl(emp.filter(e=>e.modelo==='prepago').reduce((s,e)=>s+e.saldo,0))],
+  ['Pendentes',mot.filter(m=>!m.ativo).length]];
+ return `<div class="grid">${it.map(([t,v])=>`<div class="card"><small class="mut">${t}</small><div class="big">${v}</div></div>`).join('')}</div>
+ <h2>Empresas</h2>${lista(emp.map(e=>{const f=e.modelo==='faturado';return `<li><div class="row"><b>${esc(e.nome)}</b><span class="b">${f?'Faturado':'Pré-pago'}</span></div>
+ <p>${f?`Fatura: <b>${brl(e.fatura)}</b> de ${brl(e.limite)}`:`Saldo: <b>${brl(e.saldo)}</b>`}</p><div class="acts">
+ ${f?btn('zerar',e.id,'Zerar fatura','ok'):[10,50,100].map(v=>btn('saldo',e.id+'|'+v,'+ R$ '+v,'ok')).join('')}
+ ${btn('modelo',e.id,'Mudar p/ '+(f?'pré-pago':'faturado'))}${btn('ativo',e.id,e.ativo?'Desativar':'Ativar',e.ativo?'no':'ok')}</div></li>`}),'')}
+ <h2>Motoboys</h2>${lista([...mot].sort((a,b)=>a.ativo-b.ativo).map(m=>`<li><div class="row"><b>${esc(m.nome)}</b><span class="b">${m.ativo?(m.online?'Online':'Offline'):'Pendente'}</span></div>
+ <div class="acts">${btn('ativo',m.id,m.ativo?'Desativar':'Aprovar',m.ativo?'no':'ok')}</div></li>`),'')}
+ <h2>Corridas</h2>${lista(S.corridas.slice(0,15).map(c=>cc(c,ATIVAS.includes(c.status)?btn('cancelar',c.id,'Cancelar corrida','no'):'')),'Nenhuma corrida ainda.')}`;
+}
+
+function render(){
+ $('#seg').innerHTML=[['empresa','Empresa'],['motoboy','Motoboy'],['admin','Admin']].map(([k,t])=>`<button type="button" data-a="role" data-id="${k}" class="${role===k?'on':''}">${t}</button>`).join('');
+ const opts=tp=>S.perfis.filter(p=>p.tipo===tp).map(p=>`<option value="${p.id}"${who[tp]===p.id?' selected':''}>${esc(p.nome)}</option>`).join('');
+ $('#who').innerHTML=role==='admin'?'':`<select id="persona" aria-label="Quem está usando">${opts(role)}</select>`;
+ $('#v').innerHTML=role==='empresa'?vEmpresa():role==='motoboy'?vMotoboy():vAdmin();
+ $('#lg').innerHTML=S.log.length?S.log.map(l=>`<p>${esc(l)}</p>`).join(''):'<p>Nenhum evento ainda.</p>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.id)});
+document.addEventListener('change',e=>{if(e.target.id==='persona'){who[role]=e.target.value;render()}if(e.target.id==='f-pag')form.pag=e.target.value});
+document.addEventListener('input',e=>{const k={'f-coleta':'coleta','f-entrega':'entrega','f-valor':'valor'}[e.target.id];if(k)form[k]=e.target.value});
+render();
+</script>
+</body>
+</html>
