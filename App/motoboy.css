@@ -1,0 +1,20 @@
+/* Complementa o empresa.css (carregue os dois) */
+.centro { text-align: center; margin: 10px 0 0; font-size: .85rem; }
+
+.btn-online {
+  width: 100%; padding: 18px; border: 0; border-radius: 12px;
+  font-size: 1.15rem; font-weight: 800; color: #fff; background: var(--acc);
+}
+.btn-online.ligado { background: #1f9d63; }
+.btn-online:disabled { opacity: .6; }
+
+.btn-acao {
+  width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 10px;
+  background: var(--acc); color: #fff; font-size: 1rem; font-weight: 700;
+}
+.btn-acao.verde { background: #1f9d63; }
+.btn-acao:disabled { opacity: .6; }
+
+.mapa { display: inline-block; margin-left: 6px; font-size: .85rem; }
+.destaque { border-color: var(--acc) !important; }
+.valor-recebe { font-size: 1.2rem; font-weight: 800; color: var(--ok); }

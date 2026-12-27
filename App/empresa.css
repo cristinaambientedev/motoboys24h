@@ -1,0 +1,63 @@
+:root {
+  --bg: #0f1115; --card: #1a1d24; --txt: #f2f4f8; --mut: #9aa3b2;
+  --acc: #ff7a1a; --err: #ff6b6b; --ok: #3ecf8e; --bd: #2a2f3a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--txt);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+main { max-width: 520px; margin: 0 auto; padding: 12px 16px 32px; }
+
+.topo {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px; padding-top: calc(12px + env(safe-area-inset-top, 0));
+  background: var(--card); border-bottom: 1px solid var(--bd);
+}
+.topo small { display: block; color: var(--mut); }
+
+.card { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.titulo-sec { margin: 18px 0 10px; }
+.mut { color: var(--mut); }
+.grande { font-size: 1.9rem; font-weight: 800; margin: 2px 0; }
+.grande.neg { color: var(--err); }
+
+label { display: block; margin: 12px 0 6px; font-size: .85rem; color: var(--mut); }
+input, select {
+  width: 100%; padding: 12px; font-size: 1rem; border-radius: 10px;
+  border: 1px solid var(--bd); background: var(--bg); color: var(--txt);
+}
+input:focus, select:focus { outline: 2px solid var(--acc); border-color: transparent; }
+.linha { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.btn { width: 100%; margin-top: 14px; padding: 14px; border: 0; border-radius: 10px; background: var(--acc); color: #fff; font-size: 1rem; font-weight: 700; }
+.btn:disabled { opacity: .6; }
+.btn-sec { padding: 9px 14px; border: 1px solid var(--bd); border-radius: 10px; background: transparent; color: var(--txt); font-size: .9rem; }
+.btn-sec.peq { margin-top: 8px; font-size: .8rem; padding: 7px 10px; }
+.btn-sec.perigo { color: var(--err); border-color: var(--err); margin-top: 10px; }
+
+.resumo { margin: 12px 0 0; font-size: .85rem; color: var(--mut); }
+
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lista li { background: var(--bg); border: 1px solid var(--bd); border-radius: 12px; padding: 12px; }
+.lista p { margin: 4px 0; font-size: .92rem; word-break: break-word; }
+.vazio { color: var(--mut); text-align: center; font-size: .9rem; }
+.topo-corrida { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.lista a { color: var(--acc); }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: .75rem; font-weight: 700; background: var(--bd); }
+.s-buscando { background: #5a4310; color: #ffd36b; }
+.s-aceita, .s-em_rota { background: #123a5a; color: #7cc4ff; }
+.s-concluida { background: #124a30; color: var(--ok); }
+.s-cancelada { background: #4a1d1d; color: var(--err); }
+
+#msg { min-height: 1.3em; text-align: center; font-size: .9rem; }
+#msg.erro { color: var(--err); }
+#msg.ok { color: var(--ok); }
+
+/* Mapa (Etapa 7) */
+.mapa-box { height: 280px; border-radius: 12px; overflow: hidden; margin: 8px 0; background: var(--bd); }
+.pin { background: none; border: 0; }

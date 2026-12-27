@@ -1,0 +1,87 @@
+:root {
+  --bg: #0f1115;
+  --card: #1a1d24;
+  --txt: #f2f4f8;
+  --mut: #9aa3b2;
+  --acc: #ff7a1a;
+  --err: #ff6b6b;
+  --ok: #3ecf8e;
+  --bd: #2a2f3a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+h1 { margin: 0; font-size: 1.5rem; text-align: center; }
+.sub { margin: 4px 0 20px; text-align: center; color: var(--mut); font-size: .9rem; }
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 8px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--mut);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.tabs button.ativo { background: var(--acc); color: #fff; }
+
+label { display: block; margin: 14px 0 6px; font-size: .85rem; color: var(--mut); }
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem; /* 16px evita zoom automático no iPhone */
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  color: var(--txt);
+}
+input:focus, select:focus { outline: 2px solid var(--acc); border-color: transparent; }
+
+.btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--acc);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.btn:disabled { opacity: .6; }
+
+#msg { min-height: 1.3em; margin: 14px 0 0; text-align: center; font-size: .9rem; }
+#msg.erro { color: var(--err); }
+#msg.ok { color: var(--ok); }
+
+[hidden] { display: none !important; }
